@@ -15,20 +15,22 @@ export const KETCHUP_2D_S = beats.duration;
 type Word = { t: string; s: number; e: number };
 type Group = { start: number; end: number; en: string; words: Word[] };
 const GROUPS = groupsJson as Group[];
-type Scene = { t: number; art?: string; split?: string[]; zoom?: number[] };
+type Scene = { t: number; art?: string; split?: string[]; zoom?: number[]; tr?: string };
 const SCENES = beats.scenes as Scene[];
 const win = (t: number, a: number, b: number, fi = 0.12, fo = 0.2) => clamp((t - a) / fi) * clamp((b - t) / fo);
 const pop = (t: number, a: number, d = 0.35) => backOut(clamp((t - a) / d), 1.7);
 const shadow = "0 3px 6px rgba(0,0,0,.9), 0 0 26px rgba(0,0,0,.55)";
 
 // ---------- 2D art (replaces the footage; same zoom-punch + flash on every cut) ----------
-const Clip: React.FC<{ name: string; dur: number; zoom: number[]; first: boolean }> = ({ name, dur, zoom, first }) => {
+const Clip: React.FC<{ name: string; dur: number; zoom: number[]; first: boolean; tr?: string }> = ({ name, dur, zoom, first, tr }) => {
   const f = useCurrentFrame(); const u = clamp(f / (dur * FPS)); const A = ART[name];
-  const punch = first ? 1 : 1 + 0.1 * (1 - easeOut(clamp(f / 8)));
+  const iris = tr === "iris", ir = easeOut(clamp(f / 12));
+  const punch = first || iris ? 1 : 1 + 0.1 * (1 - easeOut(clamp(f / 8)));
   return (
-    <AbsoluteFill style={{ overflow: "hidden", background: "#000" }}>
+    <AbsoluteFill style={{ overflow: "hidden", background: "#000", clipPath: iris ? `circle(${ir * 120}% at 50% 55%)` : undefined }}>
       <AbsoluteFill style={{ transform: `scale(${(zoom[0] + (zoom[1] - zoom[0]) * u) * punch})` }}><A t={f / FPS} /></AbsoluteFill>
-      {!first && <AbsoluteFill style={{ background: B2.cream, opacity: 0.3 * (1 - clamp(f / 4)) }} />}
+      {!first && !iris && <AbsoluteFill style={{ background: B2.cream, opacity: 0.3 * (1 - clamp(f / 4)) }} />}
+    {iris && ir < 1 && <AbsoluteFill style={{ clipPath: `circle(${ir * 120}% at 50% 55%)`, boxShadow: "inset 0 0 0 0 transparent" }}><div style={{ position: "absolute", left: "50%", top: "55%", width: `${ir * 240}vmax`, height: `${ir * 240}vmax`, transform: "translate(-50%, -50%)", borderRadius: "50%", border: `14px solid ${B2.cream}` }} /></AbsoluteFill>}
     </AbsoluteFill>
   );
 };
@@ -144,11 +146,22 @@ const NameCard: React.FC<{ t: number }> = ({ t }) => {
 };
 const Counter: React.FC<{ t: number }> = ({ t }) => {
   const c = beats.counter, a = win(t, c.t, c.out); if (a <= 0) return null;
-  const v = Math.round(c.to * easeOut(clamp((t - c.t) / c.dur))), k = pop(t, c.t + c.dur, 0.3);
+  const p = easeOut(clamp((t - c.t) / c.dur)), k = pop(t, c.t + c.dur, 0.3);
+  const digits = String(c.to).split(""), H = 132;
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: 980, textAlign: "center", opacity: a }}>
-      <div style={{ fontFamily: "Playfair Display", fontWeight: 900, fontSize: 120, color: "#fff", textShadow: shadow, transform: `scale(${1 + 0.08 * Math.sin(Math.PI * clamp(k))})` }}>{v.toLocaleString("en-US")}</div>
-      <div style={{ display: "inline-block", background: B2.tomato, color: B2.cream, fontFamily: "Inter", fontWeight: 800, fontSize: 38, padding: "8px 26px", borderRadius: 40, letterSpacing: 4 }}>{c.suffix}</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 960, textAlign: "center", opacity: a }}>
+      <div style={{ display: "inline-flex", gap: 6, padding: "6px 22px", borderRadius: 20, background: "rgba(43,43,43,.55)", transform: `scale(${1 + 0.08 * Math.sin(Math.PI * clamp(k))})` }}>
+        {digits.map((d, i) => {
+          const target = Number(d) + 10 * (digits.length - i), pos = target * clamp(p * (1 + i * 0.12));   // left digits settle first
+          return (
+            <div key={i} style={{ height: H, overflow: "hidden", width: 82 }}>
+              <div style={{ transform: `translateY(${-(pos % 10) * H}px)` }}>
+                {[...Array(11)].map((_, n) => <div key={n} style={{ height: H, lineHeight: `${H}px`, fontFamily: "Playfair Display", fontWeight: 900, fontSize: 124, color: "#fff", textShadow: shadow, fontVariantNumeric: "lining-nums tabular-nums" }}>{n % 10}</div>)}
+              </div>
+            </div>);
+        })}
+      </div>
+      <div><div style={{ display: "inline-block", marginTop: 12, background: B2.tomato, color: B2.cream, fontFamily: "Inter", fontWeight: 800, fontSize: 38, padding: "8px 26px", borderRadius: 40, letterSpacing: 4 }}>{c.suffix}</div></div>
     </div>
   );
 };
@@ -178,8 +191,8 @@ export const Ketchup2D: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: "#000" }}>
       {SCENES.map((s, i) => (
-        <Sequence key={i} from={Math.round(s.t * FPS)} durationInFrames={Math.round((ends[i] - s.t) * FPS)}>
-          {s.split ? <Split names={s.split} /> : <Clip name={s.art!} dur={ends[i] - s.t} zoom={s.zoom ?? [1, 1.06]} first={i === 0} />}
+        <Sequence key={i} from={Math.round(s.t * FPS)} durationInFrames={Math.round((ends[i] - s.t + (i < SCENES.length - 1 ? 0.4 : 0)) * FPS)}>
+          {s.split ? <Split names={s.split} /> : <Clip name={s.art!} dur={ends[i] - s.t} zoom={s.zoom ?? [1, 1.06]} first={i === 0} tr={s.tr} />}
         </Sequence>
       ))}
       {/* top shade for the captions; light centre so the food stays the hero */}
@@ -197,7 +210,7 @@ export const Ketchup2D: React.FC = () => {
       <Counter t={t} />
       <Watermark2 t={t} />
       <EndCard2 t={t} />
-      <Audio src={staticFile("ketchup_en/mix.wav")} />
+      <Audio src={staticFile("ketchup2d/mix.wav")} />
     </AbsoluteFill>
   );
 };

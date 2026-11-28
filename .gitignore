@@ -49,3 +49,5 @@ projects/*/delivery/
 
 # local MCP servers (machine paths)
 .mcp.json
+public/ketchup2d/*.wav
+!public/ketchup2d/mix.wav
