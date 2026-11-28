@@ -37,3 +37,8 @@ Sources: National Geographic, HISTORY, Scientific American.
 - YouTube Short: https://www.youtube.com/shorts/jxSoSy7TdUI
 - TikTok: https://www.tiktok.com/@thworldmenu/video/7713220145501506838
 - Instagram Reel: https://www.instagram.com/reel/DgSaD_1htHx/
+
+## 2D version PUBLISHED 2026-11-28 17:39 GMT (finals/ketchup/The_Ketchup_2D_FINAL.mp4)
+- YouTube Short: https://www.youtube.com/shorts/uY9sC5Pyiu8
+- TikTok: https://www.tiktok.com/@thworldmenu/video/7713278409643674902
+- Instagram Reel: https://www.instagram.com/reel/DgSz8OHB700/
