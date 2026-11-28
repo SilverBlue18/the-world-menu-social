@@ -14,6 +14,7 @@ import { Frame2D_China, Frame2D_Kitchen } from "./ketchup2d/Scenes";
 import { Frame2B_Jar, Frame2B_Map } from "./ketchup2d/Hero";
 import { ArtBoard } from "./ketchup2d/Art";
 import { Ketchup2D, KETCHUP_2D_S } from "./ketchup2d/Ketchup2D";
+import { FrameA, FrameD, FrameI } from "./compare/AD";
 import { BrandV2Board, LogoOptions, ClocheAvatars, ProfilePic, LogoLight, LogoDark, ClochePremium, ClocheRefine, YTBanner } from "./brand/BrandV2";
 import * as Concepts from "./concepts/Concepts";
 import { PimentTest3D } from "./three3d/PimentTest3D";
@@ -39,6 +40,9 @@ export const MyComposition = () => (
     <Still id="ClocheAvatars" component={ClocheAvatars} width={1800} height={900} />
     <Still id="LogoOptions" component={LogoOptions} width={1800} height={1000} />
     <Still id="BrandV2Board" component={BrandV2Board} width={1800} height={860} />
+    <Still id="CompareA" component={FrameA} width={1080} height={1920} />
+    <Still id="CompareI" component={FrameI} width={1080} height={1920} />
+    <Still id="CompareD" component={FrameD} width={1080} height={1920} />
     <Composition id="Ketchup2D" component={Ketchup2D} durationInFrames={Math.round(KETCHUP_2D_S * 30)} fps={30} width={1080} height={1920} />
     <Still id="ArtBoard" component={ArtBoard} width={1620} height={1728} />
     <Still id="Frame2BJar" component={Frame2B_Jar} width={1080} height={1920} />
