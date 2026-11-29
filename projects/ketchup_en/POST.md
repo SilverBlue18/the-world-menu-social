@@ -42,3 +42,27 @@ Sources: National Geographic, HISTORY, Scientific American.
 - YouTube Short: https://www.youtube.com/shorts/uY9sC5Pyiu8
 - TikTok: https://www.tiktok.com/@thworldmenu/video/7713278409643674902
 - Instagram Reel: https://www.instagram.com/reel/DgSz8OHB700/
+
+## Paper-cut version (finals/ketchup/The_Ketchup_Paper_FINAL.mp4) — cut paper in natural colours, 47 s
+AI disclosure: ON everywhere (AI narrator voice).
+
+### YouTube Shorts
+**Title:** Ketchup was a Chinese FISH sauce 🐟➡️🍅 (told in paper) #shorts
+**Description:**
+Before tomatoes, ketchup was a fermented fish sauce from southern China called kê-tsiap. English merchants loved it, faked it with mushrooms, walnuts and oysters, a Philadelphia scientist tried tomatoes in 1812, and decades later it went into a bottle in Pittsburgh.
+Every scene is cut paper. 🇫🇷 Sous-titres en français dans la vidéo.
+Sources: National Geographic, HISTORY, Scientific American.
+#ketchup #foodhistory #papercraft #history
+
+### TikTok
+**Title:** Ketchup was a Chinese fish sauce 🐟
+**Text:** Your ketchup started life as a Chinese fish sauce 🐟➡️🍅 told in cut paper ✂️ #ketchup #foodhistory #papercraft #foodtok #didyouknow
+
+### Instagram Reel
+**Text:**
+Your ketchup started life as a Chinese fish sauce 🐟➡️🍅
+From kê-tsiap in southern China to mushroom, walnut and oyster "ketchups" in England, love apples in 1812 and a bottle in 1876. Every scene cut from paper ✂️
+Did you know? Tell me in the comments 👇
+🇫🇷 Sous-titres en français.
+Sources: National Geographic, HISTORY, Scientific American.
+#ketchup #foodhistory #papercraft #papercut #didyouknow
