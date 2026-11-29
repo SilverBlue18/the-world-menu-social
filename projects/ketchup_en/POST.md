@@ -66,3 +66,13 @@ Did you know? Tell me in the comments 👇
 🇫🇷 Sous-titres en français.
 Sources: National Geographic, HISTORY, Scientific American.
 #ketchup #foodhistory #papercraft #papercut #didyouknow
+
+### Scheduled 2026-11-29 12:40 GMT via Metricool, publishes 12:45 GMT (no Facebook)
+- YouTube Short: post id 446363068
+- TikTok: post id 446363082
+- Instagram Reel: post id 446363101
+
+### PUBLISHED 2026-11-29 12:45 GMT (paper-cut version)
+- YouTube Short: https://www.youtube.com/shorts/PH-7ACJPvko
+- TikTok: https://www.tiktok.com/@thworldmenu/video/7713573720941432087
+- Instagram Reel: https://www.instagram.com/reel/DgU3FR5BerN/
